@@ -7,6 +7,11 @@ import (
 	"simd/archsimd"
 )
 
+// filterHorizMadd8 is the amd64 VPMADDUBSW kernel; arm64 has no counterpart.
+func filterHorizMadd8(src []byte, ss int, dst []byte, ds, w, h int, taps []int16) bool {
+	return false
+}
+
 // filterWide8 implements ARM64 NEON 8-tap and 2-tap subpixel convolution using
 // unsigned widening multiplies (UMULL / MulWidenLo) and URHADD (Average).
 //

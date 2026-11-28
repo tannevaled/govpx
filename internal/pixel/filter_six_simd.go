@@ -92,6 +92,9 @@ func filterNarrow8(src []byte, ss int, dst []byte, ds, w, h, step int, taps []in
 	if len(taps) != 8 || w <= 0 || (w != 4 && w%8 != 0) || h <= 0 || ss < 0 || ds < 0 || step < 0 {
 		return false
 	}
+	if step == 1 && filterHorizMadd8(src, ss, dst, ds, w, h, taps) {
+		return true
+	}
 	mode := narrow8Mode(taps)
 	if mode == 0 {
 		return false
