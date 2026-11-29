@@ -94,3 +94,20 @@ func FuzzMacroEdgeVerticalSIMDMatchesScalar(f *testing.F) {
 		}
 	})
 }
+
+func BenchmarkMacroEdgeVertical16(b *testing.B) {
+	if !pixel.Enabled {
+		b.Skip("native SIMD unavailable")
+	}
+	const stride = 64
+	seed := uint32(0x510e527f)
+	next := func() byte { seed = seed*1664525 + 1013904223; return byte(seed >> 24) }
+	buf := make([]byte, 16*stride)
+	macroEdgeFixture(buf, next, 3)
+	work := make([]byte, len(buf))
+	b.SetBytes(16 * 8)
+	for b.Loop() {
+		copy(work, buf)
+		mbLoopFilterVerticalEdgeDispatch(work, stride, 80, 40, 8, 2)
+	}
+}
