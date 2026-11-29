@@ -222,6 +222,27 @@ func storeLFByteTileRows[Size [2]byte | [4]byte | [6]byte](p []byte, off, pitch 
 		binary.LittleEndian.PutUint32(base[7*pitch:], hi.GetElem(3))
 		return
 	}
+	if zipStoreMacroEdge6 && len(width) == 6 {
+		ab, cd, ef := zipBytesLo(a, b), zipBytesLo(c, d), zipBytesLo(e, f)
+		lo, hi := ab.InterleaveLo(cd).ReshapeToUint32s(), ab.InterleaveHi(cd).ReshapeToUint32s()
+		binary.LittleEndian.PutUint32(base, lo.GetElem(0))
+		binary.LittleEndian.PutUint16(base[4:], ef.GetElem(0))
+		binary.LittleEndian.PutUint32(base[pitch:], lo.GetElem(1))
+		binary.LittleEndian.PutUint16(base[pitch+4:], ef.GetElem(1))
+		binary.LittleEndian.PutUint32(base[2*pitch:], lo.GetElem(2))
+		binary.LittleEndian.PutUint16(base[2*pitch+4:], ef.GetElem(2))
+		binary.LittleEndian.PutUint32(base[3*pitch:], lo.GetElem(3))
+		binary.LittleEndian.PutUint16(base[3*pitch+4:], ef.GetElem(3))
+		binary.LittleEndian.PutUint32(base[4*pitch:], hi.GetElem(0))
+		binary.LittleEndian.PutUint16(base[4*pitch+4:], ef.GetElem(4))
+		binary.LittleEndian.PutUint32(base[5*pitch:], hi.GetElem(1))
+		binary.LittleEndian.PutUint16(base[5*pitch+4:], ef.GetElem(5))
+		binary.LittleEndian.PutUint32(base[6*pitch:], hi.GetElem(2))
+		binary.LittleEndian.PutUint16(base[6*pitch+4:], ef.GetElem(6))
+		binary.LittleEndian.PutUint32(base[7*pitch:], hi.GetElem(3))
+		binary.LittleEndian.PutUint16(base[7*pitch+4:], ef.GetElem(7))
+		return
+	}
 	z := archsimd.Uint8x16{}
 	r0, r1, r2, r3, r4, r5, r6, r7 := transposeBytes8(a, b, c, d, e, f, z, z)
 	// The size is constant in each instantiation. Unrolling keeps the

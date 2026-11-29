@@ -16,3 +16,7 @@ const internalFused = false
 
 const narrowPixelStats16 = true
 const transposeLFColumns16 = false
+
+// Store the six modified macroblock-edge columns as 4+2 byte row writes from
+// zipped lanes instead of a full 8x8 transpose with two zero vectors.
+const zipStoreMacroEdge6 = true

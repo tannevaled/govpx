@@ -14,3 +14,6 @@ const internalFused = true
 
 const narrowPixelStats16 = true
 const transposeLFColumns16 = true
+
+// arm64 keeps its measured transpose-based six-column store.
+const zipStoreMacroEdge6 = false
